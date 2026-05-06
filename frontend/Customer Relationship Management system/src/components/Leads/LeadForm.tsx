@@ -61,7 +61,7 @@ const LeadForm: React.FC<LeadFormProps> = ({ lead, onClose, onSave }) => {
   };
 
   const leadSources = ['Website', 'LinkedIn', 'Referral', 'Cold Email', 'Event', 'Other'];
-  const salespersons = ['John Smith', 'Sarah Johnson', 'Mike Brown', 'Emily Davis'];
+ const salespersons = ['Nimal Perera', 'Kamal Silva', 'Saman Kumara', 'Chathuri Fernando'];
   const statuses = ['New', 'Contacted', 'Qualified', 'Proposal Sent', 'Won', 'Lost'];
 
   return (
