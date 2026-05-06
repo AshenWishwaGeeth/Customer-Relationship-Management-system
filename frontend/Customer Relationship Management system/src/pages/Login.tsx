@@ -8,7 +8,10 @@ import {
   Paper,
   Alert,
   CircularProgress,
+  InputAdornment,
+  IconButton,
 } from '@mui/material';
+import { Email, Lock, Visibility, VisibilityOff } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -16,9 +19,9 @@ const Login: React.FC = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  // ✅ removed hardcoded values
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -29,23 +32,15 @@ const Login: React.FC = () => {
     setLoading(true);
 
     try {
-      console.log('🔐 Logging in with:', email);
       await login(email, password);
-      
-      // Verify token was saved
       const token = localStorage.getItem('token');
-      const user = localStorage.getItem('user');
-      console.log('✅ Token saved:', !!token);
-      console.log('✅ User saved:', !!user);
-      
+
       if (token) {
-        console.log('🚀 Navigating to dashboard...');
         navigate('/dashboard');
       } else {
         setError('Login failed: Token not saved');
       }
     } catch (err: any) {
-      console.error('❌ Login error:', err);
       const errorMsg = err.response?.data?.msg || err.message || 'Login failed';
       setError(errorMsg);
     } finally {
@@ -54,56 +49,85 @@ const Login: React.FC = () => {
   };
 
   return (
-    <Container component="main" maxWidth="xs">
-      <Box
-        sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
+    <Box
+      sx={{
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      }}
+    >
+      <Container maxWidth="sm">
         <Paper
-          elevation={3}
+          elevation={10}
           sx={{
-            p: 4,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            borderRadius: 2,
+            p: 5,
+            borderRadius: '20px',
+            backdropFilter: 'blur(10px)',
+            background: 'rgba(255,255,255,0.95)',
           }}
         >
-          <Typography component="h1" variant="h5" sx={{ mb: 3, fontWeight: 600 }}>
-            CRM Login
-          </Typography>
+          {/* Header */}
+          <Box sx={{ textAlign: 'center', mb: 3 }}>
+            <Typography variant="h4" sx={{ fontWeight: 'bold' }} gutterBottom>
+              Welcome Back 
+            </Typography>
+            <Typography variant="body1" color="text.secondary">
+              Login to your CRM dashboard
+            </Typography>
+          </Box>
 
           {error && (
-            <Alert severity="error" sx={{ width: '100%', mb: 2 }}>
+            <Alert severity="error" sx={{ mb: 2 }}>
               {error}
             </Alert>
           )}
 
-          <form onSubmit={handleSubmit} style={{ width: '100%' }}>
+          {/* Form */}
+          <form onSubmit={handleSubmit}>
             <TextField
-              margin="normal"
-              required
               fullWidth
+              variant="outlined"
               label="Email Address"
-              autoComplete="email"
-              autoFocus
+              margin="normal"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Email />
+                    </InputAdornment>
+                  ),
+                },
+              }}
             />
 
             <TextField
-              margin="normal"
-              required
               fullWidth
+              variant="outlined"
               label="Password"
-              type="password"
-              autoComplete="current-password"
+              type={showPassword ? 'text' : 'password'}
+              margin="normal"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Lock />
+                    </InputAdornment>
+                  ),
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
             />
 
             <Button
@@ -111,14 +135,28 @@ const Login: React.FC = () => {
               fullWidth
               variant="contained"
               disabled={loading}
-              sx={{ mt: 3, mb: 2, py: 1.5 }}
+              sx={{
+                mt: 3,
+                py: 1.5,
+                borderRadius: '12px',
+                fontWeight: 'bold',
+                fontSize: '16px',
+                background: 'linear-gradient(90deg, #667eea, #764ba2)',
+              }}
             >
-              {loading ? <CircularProgress size={24} /> : 'Sign In'}
+              {loading ? <CircularProgress size={24} sx={{ color: '#fff' }} /> : 'Sign In'}
             </Button>
           </form>
+
+          {/* Footer */}
+          <Box sx={{ textAlign: 'center', mt: 3 }}>
+            <Typography variant="body2" color="text.secondary">
+              © 2026 CRM System
+            </Typography>
+          </Box>
         </Paper>
-      </Box>
-    </Container>
+      </Container>
+    </Box>
   );
 };
 

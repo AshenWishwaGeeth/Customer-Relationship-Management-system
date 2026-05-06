@@ -160,11 +160,11 @@ const Leads: React.FC = () => {
                 label="Salesperson"
                 onChange={(e) => setFilters({ ...filters, assigned_salesperson: e.target.value })}
               >
-                <MenuItem value="">All</MenuItem>
-                <MenuItem value="John Smith">John Smith</MenuItem>
-                <MenuItem value="Sarah Johnson">Sarah Johnson</MenuItem>
-                <MenuItem value="Mike Brown">Mike Brown</MenuItem>
-                <MenuItem value="Emily Davis">Emily Davis</MenuItem>
+               <MenuItem value="">All</MenuItem>
+               <MenuItem value="Nimal Perera">Nimal Perera</MenuItem>
+               <MenuItem value="Kamal Silva">Kamal Silva</MenuItem>
+               <MenuItem value="Saman Kumara">Saman Kumara</MenuItem>
+              <MenuItem value="Chathuri Fernando">Chathuri Fernando</MenuItem>
               </Select>
             </FormControl>
           </Grid>
