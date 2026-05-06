@@ -93,7 +93,7 @@ Customer-Relationship-Management-system/
 mysql -u root -p
 
 # Run the initialization script
-source backend/init-db.sql;
+source backend/crm_db.sql;
 
 # Exit MySQL
 exit;
